@@ -1,6 +1,53 @@
 # ChatWithPDF
 .NET 10 Clean Architecture RAG API. Domain → no dependencies; Application → Domain; Infrastructure implements Application ports; WebApi composes them.
 
+
+## Solution structure
+
+```text
+ChatWithPDF/
+├── Domain/          # Chunk entity
+├── Application/     # RAG orchestration and interfaces
+├── Infrastructure/  # PDF extraction, Azure integrations
+├── WebApi/          # Controllers and dependency injection
+├── Tests/           # Unit tests
+├── ChatWithPDF.slnx
+└── search-index.json
+```
+
+## Clean Architecture
+
+```mermaid
+flowchart TD
+    Client[API Client] --> WebApi[Web API]
+    WebApi --> Application[Application / RAG]
+    WebApi --> Infrastructure[Infrastructure / DI]
+    Infrastructure --> Application
+    Application --> Domain[Domain]
+    Infrastructure --> Domain
+    Infrastructure --> PDF[PDF extraction]
+    Infrastructure --> OpenAI[Azure OpenAI]
+    Infrastructure --> Search[Azure AI Search]
+    Tests[Unit Tests] --> Application
+```
+
+## RAG data flow
+
+```mermaid
+flowchart LR
+    Upload[Upload PDF] --> Extract[Extract page text]
+    Extract --> Chunk[Chunk text]
+    Chunk --> Embed[Generate embeddings]
+    Embed --> Index[Azure AI Search]
+    Question[Ask question] --> QEmbed[Question embedding]
+    QEmbed --> Retrieve[Document-filtered vector search]
+    Index --> Retrieve
+    Retrieve --> Context[Relevant chunks]
+    Context --> Chat[Azure OpenAI chat]
+    Question --> Chat
+    Chat --> Answer[Answer and page references]
+```
+
 ## Setup
 Provision Azure OpenAI chat and embedding deployments and Azure AI Search. Create the search index using search-index.json (adjust dimensions to match embedding deployment). Set environment variables AzureOpenAI__Endpoint, AzureOpenAI__Key, AzureOpenAI__Embedding, AzureOpenAI__Chat, Search__Endpoint, Search__Key, Search__Index. Never commit secrets.
 
