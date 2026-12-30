@@ -66,3 +66,6 @@ Prototype only: no authentication or tenant isolation; do not expose publicly. S
 Illustrative mockup only; not a live Azure API execution or verified test result.
 
 ![Illustrative ChatWithPDF API response](docs/images/sample-api-response.svg)
+
+## Swagger UI
+Run locally with `ASPNETCORE_ENVIRONMENT=Development dotnet run --project WebApi --urls http://localhost:5000` and open http://localhost:5000/swagger. Swagger is enabled only in Development.
