@@ -60,3 +60,9 @@ Ask: curl -H 'Content-Type: application/json' -d '{"text":"What is the document 
 Illustrative response (not executed): {"answer":"The document describes RAG (page 1).","pages":[1]}
 
 Prototype only: no authentication or tenant isolation; do not expose publicly. Scanned PDFs need OCR, not implemented. Index writes are synchronous and partial writes may remain on failure. Build, tests and actual screenshot pending.
+
+## Sample API response image
+
+Illustrative mockup only; not a live Azure API execution or verified test result.
+
+![Illustrative ChatWithPDF API response](docs/images/sample-api-response.svg)
